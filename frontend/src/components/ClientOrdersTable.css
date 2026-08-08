@@ -1,0 +1,160 @@
+.client-orders-container {
+  width: 100%;
+}
+
+.expand-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 6px 10px;
+  color: #007bff;
+  transition: all 0.2s;
+  min-width: 36px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.expand-btn:hover {
+  color: #0056b3;
+  background: #f0f8ff;
+}
+
+.expand-btn:active {
+  transform: scale(0.95);
+}
+
+/* Mobile touch-friendly */
+@media (max-width: 768px) {
+  .expand-btn {
+    font-size: 18px;
+    padding: 8px 12px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+.details-row {
+  background-color: var(--bg-tertiary);
+}
+
+.details-content {
+  padding: 15px;
+}
+
+.details-content h4 {
+  margin: 0 0 10px 0;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.orders-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.orders-list li {
+  padding: 6px 0;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.orders-list li:last-child {
+  border-bottom: none;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.order-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.order-link {
+  color: #007bff;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.order-link:hover {
+  text-decoration: underline;
+  color: #0056b3;
+}
+
+.order-status {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  display: inline-block;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.status-completed {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.status-active {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.order-sum {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.total-row {
+  font-weight: bold;
+  background-color: var(--bg-tertiary);
+}
+
+/* Responsive для мобильных */
+@media (max-width: 768px) {
+  .details-content {
+    padding: 12px;
+  }
+  
+  .details-content h4 {
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  
+  .orders-list li {
+    padding: 5px 0;
+  }
+  
+  .order-link {
+    font-size: 12px;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 480px) {
+  .details-content {
+    padding: 10px;
+  }
+  
+  .details-content h4 {
+    font-size: 12px;
+  }
+  
+  .order-link {
+    font-size: 11px;
+  }
+}
+

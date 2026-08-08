@@ -1,0 +1,162 @@
+/* Базовые стили таблицы */
+.responsive-table-wrapper {
+  width: 100%;
+  overflow: visible;
+  background: var(--card-bg);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.responsive-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card-bg);
+}
+
+.responsive-table thead {
+  background: var(--bg-tertiary);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.responsive-table th {
+  padding: 16px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.responsive-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.responsive-table tbody tr:hover {
+  background: var(--hover-bg);
+}
+
+.responsive-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Адаптивный режим - карточки на мобильных */
+@media (max-width: 768px) {
+  .responsive-table-wrapper.mobile {
+    box-shadow: none;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .responsive-table-wrapper.mobile .responsive-table {
+    border: none;
+  }
+
+  .responsive-table-wrapper.mobile .responsive-table thead {
+    display: none;
+  }
+
+  .responsive-table-wrapper.mobile .responsive-table,
+  .responsive-table-wrapper.mobile .responsive-table tbody,
+  .responsive-table-wrapper.mobile .responsive-table tr {
+    display: block;
+    width: 100%;
+  }
+
+  .responsive-table-wrapper.mobile .responsive-table tr {
+    margin-bottom: 16px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .responsive-table-wrapper.mobile .responsive-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border: none;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-primary);
+  }
+
+  .responsive-table-wrapper.mobile .responsive-table td:before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-right: 12px;
+    flex-shrink: 0;
+    min-width: 40%;
+  }
+
+  .responsive-table-wrapper.mobile .responsive-table td:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .responsive-table-wrapper.mobile .responsive-table tbody tr:hover {
+    background: var(--card-bg);
+  }
+}
+
+/* Очень маленькие экраны */
+@media (max-width: 480px) {
+  .responsive-table-wrapper.mobile .responsive-table td {
+    font-size: 13px;
+  }
+
+  .responsive-table-wrapper.mobile .responsive-table td:before {
+    font-size: 12px;
+  }
+}
+
+/* Стили для специальных ячеек */
+.responsive-table td.numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.responsive-table td.bold {
+  font-weight: 600;
+}
+
+.responsive-table tr.total-row {
+  background: var(--bg-tertiary);
+  font-weight: 600;
+}
+
+.responsive-table tr.total-row td {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Стили для колонки "Изменение" */
+/* Положительное значение = красный (плохо - увеличение времени) */
+.responsive-table .change-negative {
+  background-color: #f8d7da !important; /* Светло-красный фон */
+  color: #721c24 !important; /* Тёмно-красный текст */
+  font-weight: 600;
+}
+
+/* Отрицательное значение = зелёный (хорошо - уменьшение времени) */
+.responsive-table .change-positive {
+  background-color: #d4edda !important; /* Светло-зелёный фон */
+  color: #155724 !important; /* Тёмно-зелёный текст */
+  font-weight: 600;
+}
+
+/* Анимация при наведении */
+.responsive-table .change-positive:hover,
+.responsive-table .change-negative:hover {
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+

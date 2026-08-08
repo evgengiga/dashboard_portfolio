@@ -1,0 +1,43 @@
+services:
+  backend:
+    build: ./backend
+    container_name: dashboard-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_HOST=
+      - DB_PORT=
+      - DB_USER=your_db_user
+      - DB_PASSWORD=
+      - DB_NAME=your_db_name
+      - PLANFIX_API_URL=
+      - PLANFIX_API_TOKEN=
+      - PLANFIX_ACCOUNT=your-account
+      - PLANFIX_XML_API_KEY=
+      - PLANFIX_XML_TOKEN=
+      - SECRET_KEY=change-me-to-a-long-random-secret-key
+      - ALGORITHM=HS256
+      - ACCESS_TOKEN_EXPIRE_MINUTES=1440
+      - APP_NAME=Dashboard Service
+      - DEBUG=False
+      - CORS_ORIGINS=http://localhost:3000,http://localhost:5173,http://localhost
+    restart: unless-stopped
+    networks:
+      - dashboard-network
+
+  frontend:
+    build: ./frontend
+    container_name: dashboard-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - dashboard-network
+
+networks:
+  dashboard-network:
+    driver: bridge
+
+
