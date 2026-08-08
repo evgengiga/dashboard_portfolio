@@ -1,0 +1,279 @@
+# 🚀 Быстрый старт - Dashboard Service
+
+## Что это?
+
+Персонализированный дашборд-сервис, который:
+- ✅ Логинит пользователей по email
+- ✅ Получает данные из Planfix API
+- ✅ Показывает SQL-запросы, отфильтрованные по ФИО пользователя
+- ✅ Отображает красивые таблицы с данными
+
+## Шаг 1: Установка Backend
+
+### 1.1. Установите Python 3.11+
+
+Проверьте версию:
+```bash
+python --version
+```
+
+### 1.2. Создайте виртуальное окружение
+
+```bash
+cd backend
+python -m venv venv
+```
+
+### 1.3. Активируйте виртуальное окружение
+
+**Windows (PowerShell):**
+```bash
+venv\Scripts\activate
+```
+
+**Windows (CMD):**
+```bash
+venv\Scripts\activate.bat
+```
+
+### 1.4. Установите зависимости
+
+```bash
+pip install -r requirements.txt
+```
+
+### 1.5. Запустите backend
+
+```bash
+python run.py
+```
+
+✅ Backend будет доступен на `http://localhost:8000`
+
+Откройте в браузере: http://localhost:8000/api/docs - увидите API документацию
+
+---
+
+## Шаг 2: Установка Frontend
+
+Откройте **НОВОЕ окно терминала** (не закрывая backend!)
+
+### 2.1. Установите Node.js 18+
+
+Проверьте версию:
+```bash
+node --version
+npm --version
+```
+
+Если не установлен - скачайте с https://nodejs.org/
+
+### 2.2. Установите зависимости
+
+```bash
+cd frontend
+npm install
+```
+
+### 2.3. Запустите frontend
+
+```bash
+npm run dev
+```
+
+✅ Frontend будет доступен на `http://localhost:5173`
+
+Откройте в браузере: http://localhost:5173
+
+---
+
+## Шаг 3: Первый вход
+
+1. Откройте http://localhost:5173
+2. Введите email сотрудника, который есть в Planfix
+3. Нажмите "Войти"
+4. Вы увидите дашборд с таблицами данных по этому сотруднику
+
+---
+
+## Шаг 4: Добавьте свои SQL-запросы
+
+Сейчас дашборд показывает пустые данные, потому что нужно добавить ваши реальные SQL-запросы.
+
+### 4.1. Откройте файл
+
+```
+backend/app/services/dashboard_service.py
+```
+
+### 4.2. Найдите методы `_get_conversions_data` и `_get_preparation_time_data`
+
+### 4.3. Замените примерные SQL-запросы на ваши реальные
+
+Пример:
+
+```python
+def _get_conversions_data(self, user_full_name: str) -> List[Dict]:
+    query = """
+    SELECT 
+        manager_name as "Менеджер",
+        kp_count as "Кол-во КП",
+        conversion_rate as "Конверсия"
+    FROM your_real_table_name
+    WHERE "user" = :user_name
+    ORDER BY kp_count DESC
+    LIMIT 100
+    """
+    
+    try:
+        result = execute_query(query, {"user_name": user_full_name})
+        return result
+    except Exception as e:
+        print(f"Error: {e}")
+        return []
+```
+
+**ВАЖНО:** 
+- Замените `your_real_table_name` на реальное название таблицы
+- В запросе должен быть `WHERE "user" = :user_name` - это фильтр по ФИО
+- `:user_name` автоматически заменится на ФИО пользователя, который залогинился
+
+### 4.4. Добавьте новые дашборды
+
+Скопируйте метод `_get_conversions_data`, переименуйте его и добавьте свой SQL-запрос.
+
+Затем добавьте вызов в метод `get_dashboard_data`:
+
+```python
+def get_dashboard_data(self, user_full_name: str) -> List[Dict[str, Any]]:
+    dashboard_items = []
+    
+    # Ваш новый дашборд
+    my_data = self._get_my_custom_data(user_full_name)
+    if my_data:
+        dashboard_items.append({
+            "id": "my_custom",
+            "title": "Мой дашборд",
+            "description": "Описание дашборда",
+            "data": my_data,
+            "columns": list(my_data[0].keys()) if my_data else []
+        })
+    
+    return dashboard_items
+```
+
+### 4.5. Перезапустите backend
+
+Нажмите `Ctrl+C` в терминале с backend и снова:
+
+```bash
+python run.py
+```
+
+### 4.6. Обновите страницу в браузере
+
+Нажмите F5 - увидите новые данные!
+
+---
+
+## Проверка работоспособности
+
+### ✅ Backend работает?
+
+Откройте: http://localhost:8000/api/health
+
+Должны увидеть:
+```json
+{
+  "status": "healthy",
+  "database": "connected",
+  "service": "Dashboard Service"
+}
+```
+
+### ✅ Frontend работает?
+
+Откройте: http://localhost:5173
+
+Должны увидеть страницу входа
+
+### ✅ Подключение к Planfix работает?
+
+Попробуйте войти с реальным email сотрудника из Planfix
+
+### ✅ База данных PostgreSQL работает?
+
+Проверьте в health check (см. выше)
+
+---
+
+## Структура столбца "user" в базе данных
+
+В ваших таблицах PostgreSQL должен быть столбец `user` с полным ФИО сотрудника.
+
+**Примеры правильного формата:**
+- "Иванов Иван Иванович"
+- "Петрова Мария Сергеевна"
+
+ФИО должно совпадать с тем, что возвращает Planfix API!
+
+---
+
+## Частые проблемы
+
+### ❌ "Database connection failed"
+
+**Решение:**
+- Проверьте, что PostgreSQL сервер доступен
+- Проверьте данные в `backend/.env` (host, port, user, password)
+- Попробуйте подключиться к БД другим клиентом (DBeaver, pgAdmin)
+
+### ❌ "Пользователь не найден в Planfix"
+
+**Решение:**
+- Проверьте, что email правильный и существует в Planfix
+- Проверьте токен Planfix API в `backend/.env`
+- Убедитесь, что backend запущен и нет ошибок в консоли
+
+### ❌ Frontend не подключается к backend
+
+**Решение:**
+- Убедитесь, что backend запущен на порту 8000
+- Проверьте CORS настройки в `backend/.env`
+- Откройте DevTools (F12) → Network и посмотрите ошибки
+
+### ❌ Таблицы пустые
+
+**Решение:**
+- Замените примерные SQL-запросы на реальные (см. Шаг 4)
+- Проверьте, что в БД есть данные для залогиненного пользователя
+- Проверьте название столбца "user" в ваших таблицах
+
+---
+
+## Следующие шаги
+
+1. ✅ **Добавьте ваши реальные SQL-запросы** (Шаг 4)
+2. ✅ **Протестируйте с реальными пользователями**
+3. ✅ **Добавьте больше дашбордов** (графики, метрики и т.д.)
+4. ✅ **Настройте production деплой** (когда будете готовы)
+
+---
+
+## Нужна помощь?
+
+- 📖 Backend README: `backend/README.md`
+- 📖 Frontend README: `frontend/README.md`
+- 📖 API Docs: http://localhost:8000/api/docs (когда backend запущен)
+
+Удачи! 🚀
+
+
+
+
+
+
+
+
+
+

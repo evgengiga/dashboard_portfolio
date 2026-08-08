@@ -1,0 +1,157 @@
+.waiting-sales-wrapper {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.task-details {
+  padding: 24px;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.task-details h4 {
+  margin: 0 0 15px 0;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  margin-bottom: 8px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.task-item:hover {
+  border-color: #2196F3;
+  box-shadow: 0 2px 8px rgba(33, 150, 243, 0.15);
+}
+
+.task-link {
+  color: #2196F3;
+  text-decoration: none;
+  font-weight: 500;
+  flex: 1;
+  margin-right: 16px;
+}
+
+.task-link:hover {
+  text-decoration: underline;
+  color: #1976D2;
+}
+
+.task-status {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  display: inline-block;
+  font-weight: 600;
+  white-space: nowrap;
+  margin-right: 12px;
+}
+
+.status-completed {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.status-waiting {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.status-active {
+  background-color: #e7f3ff;
+  color: #004085;
+}
+
+.status-default {
+  background-color: #e9ecef;
+  color: #495057;
+}
+
+.overdue-days {
+  color: #666;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.overdue-days strong {
+  color: #f44336;
+  font-weight: 700;
+}
+
+/* Responsive для мобильных */
+@media (max-width: 768px) {
+  .task-details {
+    padding: 16px;
+  }
+  
+  .task-details h4 {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  
+  .task-item {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  
+  .task-link {
+    margin-right: 0;
+    font-size: 13px;
+    word-break: break-word;
+  }
+  
+  .overdue-days {
+    font-size: 12px;
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .task-details {
+    padding: 12px;
+  }
+  
+  .task-details h4 {
+    font-size: 13px;
+  }
+  
+  .task-item {
+    padding: 8px 10px;
+  }
+  
+  .task-link {
+    font-size: 12px;
+  }
+  
+  .overdue-days {
+    font-size: 11px;
+  }
+}
+
